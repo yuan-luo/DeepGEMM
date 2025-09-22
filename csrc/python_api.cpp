@@ -172,6 +172,49 @@ void m_grouped_bf16_gemm_nt_masked_wrapper(const torch::Tensor& a, const torch::
     deep_gemm::gemm::m_grouped_bf16_gemm_nt_masked(a, b, d, masked_m, expected_m, compiled_dims);
 }
 
+torch::Tensor pack_config_to_tensor(const GemmConfig& cfg) {
+    return torch::tensor(
+        {cfg.block_m, cfg.block_n, cfg.block_k,
+         cfg.num_stages, cfg.num_last_stages,
+         cfg.num_sms, cfg.tc_util,
+         cfg.multicast_config.num_multicast,
+         static_cast<int>(cfg.multicast_config.is_multicast_on_a),
+         cfg.smem_config.smem_size,
+         cfg.smem_config.swizzle_a_mode,
+         cfg.smem_config.swizzle_b_mode,
+         cfg.smem_config.swizzle_cd_mode,
+         cfg.thread_config.num_threads},
+        torch::dtype(torch::kInt32).device(torch::kCUDA));
+}
+
+torch::Tensor get_best_config_wrapper(
+        const int& sm_arch,
+        const GemmType& gemm_type,
+        const KernelType& kernel_type,
+        const int& m, const int& n, const int& k, const int& num_groups,
+        const cute::UMMA::Major& major_a, const cute::UMMA::Major& major_b,
+        const at::ScalarType& ab_dtype, const at::ScalarType& cd_dtype,
+        const bool& with_accumulation, const int& num_sms) {
+
+    if (sm_arch >= 90) {
+        const auto config = deep_gemm::get_best_config<SM90ArchSpec>(
+            gemm_type, kernel_type,
+            m, n, k, num_groups,
+            major_a, major_b,
+            ab_dtype, cd_dtype,
+            with_accumulation, num_sms);
+        return pack_config_to_tensor(config);
+    } else {
+        const auto config = deep_gemm::get_best_config<SM100ArchSpec>(
+            gemm_type, kernel_type,
+            m, n, k, num_groups,
+            major_a, major_b,
+            ab_dtype, cd_dtype,
+            with_accumulation, num_sms);
+        return pack_config_to_tensor(config);
+    }
+}
+
 } // namespace deep_gemm_wrappers
 
 TORCH_LIBRARY(deep_gemm, m) {
@@ -383,6 +426,34 @@ TORCH_LIBRARY(deep_gemm, m) {
                                                               const std::string& compiled_dims) {
         deep_gemm_wrappers::m_grouped_bf16_gemm_nt_masked_wrapper(a, b, d, masked_m, expected_m, compiled_dims);
     });
+
+    m.impl("get_best_config", torch::kCUDA,
+           [](int64_t sm_arch,
+              int64_t gemm_type,
+              int64_t kernel_type,
+              int64_t m, int64_t n, int64_t k,
+              int64_t num_groups,
+              int64_t major_a,
+              int64_t major_b,
+              int64_t ab_dtype,
+              int64_t cd_dtype,
+              bool   with_accumulation,
+              int64_t num_sms) -> torch::Tensor {
+
+        return deep_gemm_wrappers::get_best_config_wrapper(
+            static_cast<int>(sm_arch),
+            static_cast<GemmType>(gemm_type),
+            static_cast<KernelType>(kernel_type),
+            static_cast<int>(m), static_cast<int>(n), static_cast<int>(k),
+            static_cast<int>(num_groups),
+            static_cast<cute::UMMA::Major>(major_a),
+            static_cast<cute::UMMA::Major>(major_b),
+            static_cast<at::ScalarType>(ab_dtype),
+            static_cast<at::ScalarType>(cd_dtype),
+            with_accumulation,
+            static_cast<int>(num_sms));
+    });
+
 }
 
 // Provide single definitions for the declared wrappers
