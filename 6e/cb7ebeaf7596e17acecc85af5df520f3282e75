@@ -1,0 +1,22 @@
+deep_gemm/include/deep_gemm/impls/fused_gemm_util.cuh
+  s_b5ff967c7393ad::t_01dedb7c6bf431 492
+  s_b5ff967c7393ad::t_5553e1b3add550 570,592-594,596-599,605-606,651,669,673,678
+csrc/jit_kernels/impls/moe_align.hpp
+  s_b5ff967c7393ad::t_2d0e5c5283b0cb 107,139,171,184,229,248,405,444
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6ecb7ebeaf7596e17acecc85af5df520f3282e75",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}
