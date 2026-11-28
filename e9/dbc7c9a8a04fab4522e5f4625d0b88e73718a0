@@ -1,0 +1,32 @@
+tests/test_maxvl_powlu_mega_moe.py
+  s_7a64d91f26e78a::t_e6f7d5c5a6f615 97-100
+  s_7a64d91f26e78a::t_46b0acc3718955 1-96,101-144
+csrc/apis/mega.hpp
+  s_7a64d91f26e78a::t_3a8d32c4df6440 45,78,227,229,311
+csrc/jit_kernels/impls/sm100_fp8_fp4_mega_moe.hpp
+  s_7a64d91f26e78a::t_717ead88f4547e 27,107,147,309
+deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_mega_moe.cuh
+  s_7a64d91f26e78a::t_c74e8d6dfc8919 37,745-750,1306,1347-1362,1364,1383,1437-1445,1964-1974
+deep_gemm/mega/__init__.py
+  s_7a64d91f26e78a::t_a7339519049618 20-22,31-32,152-153
+sgl_deep_gemm/tests/test_mega_moe_situ.py
+  s_7a64d91f26e78a::t_5d1e233ab7c31a 111,115,117-118
+tests/check_maxvl_checkpoint_mega_moe.py
+  s_7a64d91f26e78a::t_ab2a454a8a956d 1-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "e9dbc7c9a8a04fab4522e5f4625d0b88e73718a0",
+  "prompts": {},
+  "sessions": {
+    "s_7a64d91f26e78a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e77d-3fa8-78d3-93fd-b7882982024b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
