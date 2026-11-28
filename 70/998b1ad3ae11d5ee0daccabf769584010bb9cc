@@ -1,0 +1,19 @@
+deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_mega_moe.cuh
+  s_7a64d91f26e78a::t_d39e0bfd178c95 101-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "70998b1ad3ae11d5ee0daccabf769584010bb9cc",
+  "prompts": {},
+  "sessions": {
+    "s_7a64d91f26e78a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e77d-3fa8-78d3-93fd-b7882982024b",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
