@@ -98,6 +98,13 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
     using Barrier = cutlass::arch::ClusterTransactionBarrier;
     using Allocator = cute::TMEM::Allocator2Sm;
 
+    if constexpr (kActivationKind == 2) {
+        // The pre-dispatch producer can release a programmatic dependent
+        // launch. Its route indices and quantized input must be visible before
+        // any warp reads them or starts publishing counts to other EP ranks.
+        asm volatile("griddepcontrol.wait;" ::: "memory");
+    }
+
     // Template checks
     DG_STATIC_ASSERT(kNumDispatchThreads % 128 == 0, "Invalid number of dispatch threads");
     DG_STATIC_ASSERT(kNumNonEpilogueThreads == 128, "Invalid number of MMA non-epilogue threads");
