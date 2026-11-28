@@ -74,7 +74,7 @@ def test(local_rank: int, num_local_ranks: int, args: argparse.Namespace):
     cumulative_recv_stats = torch.zeros((num_experts,), dtype=torch.int, device="cuda")
 
     def run(activation: str, activation_clamp=None):
-        buffer.x[:num_tokens].copy_(x_fp8[0])
+        buffer.x[:num_tokens].view(torch.uint8).copy_(x_fp8[0].view(torch.uint8))
         buffer.x_sf[:num_tokens].copy_(x_fp8[1])
         buffer.topk_idx[:num_tokens].copy_(topk_idx)
         buffer.topk_weights[:num_tokens].copy_(topk_weights)
@@ -98,6 +98,7 @@ def test(local_rank: int, num_local_ranks: int, args: argparse.Namespace):
 
     assert torch.isfinite(situ).all()
     assert torch.isfinite(clamped_swiglu).all()
+    assert situ.abs().max() > clamped_swiglu.abs().max() > 0
 
     kernel_sources = [
         path.read_text()
