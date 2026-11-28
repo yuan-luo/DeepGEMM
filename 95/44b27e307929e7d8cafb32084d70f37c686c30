@@ -1,0 +1,16 @@
+deep_gemm/include/deep_gemm/epilogue/ppu_mega_gate.cuh
+  h_74bbcaa631f805 116-117
+deep_gemm/include/deep_gemm/impls/ppu_bf16_mega_gate.cuh
+  h_74bbcaa631f805 388
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9544b27e307929e7d8cafb32084d70f37c686c30",
+  "prompts": {},
+  "humans": {
+    "h_74bbcaa631f805": {
+      "author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}
