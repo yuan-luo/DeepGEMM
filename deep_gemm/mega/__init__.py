@@ -17,6 +17,9 @@ from .. import _C
 _MAX_CANDIDATE_BLOCK_M = 192
 
 
+FP8_FP4_ACTIVATIONS = frozenset({"swiglu", "powlu_3p5"})
+
+
 class SymmBuffer:
     def __init__(self, group: dist.ProcessGroup,
                  num_experts: int,
@@ -25,7 +28,8 @@ class SymmBuffer:
                  num_ring_tokens: int,
                  mma_type: str = 'fp8xfp4',
                  activation: str = 'swiglu'):
-        assert activation == 'swiglu', f'Only `swiglu` activation is supported, got `{activation}`'
+        if activation not in FP8_FP4_ACTIVATIONS:
+            raise ValueError(f'Unsupported MegaMoE activation: {activation}')
         self.group = group
         self.num_experts = num_experts
         self.num_max_tokens_per_rank = num_max_tokens_per_rank
@@ -145,7 +149,8 @@ def transform_weights_for_mega_moe(
     activation: str = 'swiglu'
 ) -> Tuple[Union[torch.Tensor, Tuple[torch.Tensor, torch.Tensor]],
              Union[torch.Tensor, Tuple[torch.Tensor, torch.Tensor]]]:
-    assert activation == 'swiglu', f'Only `swiglu` activation is supported, got `{activation}`'
+    if activation not in FP8_FP4_ACTIVATIONS:
+        raise ValueError(f'Unsupported MegaMoE activation: {activation}')
     if isinstance(l1_weights, tuple):
         # FP8: interleave gate/up for weight and SF, then transpose L1 SF for UTCCP
         l1_w = _interleave_weights(l1_weights[0])

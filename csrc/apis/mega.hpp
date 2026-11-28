@@ -42,7 +42,7 @@ get_symm_buffer_size_for_mega_moe(
     // SiTU is implemented only by the SM100 FP8xFP4 MegaMoE kernel.
     const auto mma_kind = parse_mma_kind(mma_type);
     DG_HOST_ASSERT(activation == "swiglu" or
-                   (mma_kind == MmaKind::MXFP8FP4 and activation == "situ"));
+                   (mma_kind == MmaKind::MXFP8FP4 and (activation == "situ" or activation == "powlu_3p5")));
 
     // Pool capacity must fit at least one full wave (one expert per wave) and aligned to block size
     const auto num_experts_per_rank = num_experts / num_ranks;
@@ -75,6 +75,7 @@ get_symm_buffer_size_for_mega_moe(
     // the combine slot holds BF16 (kHidden*2 bytes/token) and combine_sf is
     // unused (zero-sized).
     const bool host_use_fp8_combine = with_sf and get_env<int>("DG_USE_FP8_COMBINE") != 0;
+    DG_HOST_ASSERT(activation != "powlu_3p5" or (not host_use_fp4_acts and not host_use_fp8_combine));
     constexpr int kCombineGranK = 128;
     const int combine_token_bytes = host_use_fp8_combine ? hidden : (hidden * 2);
     const int combine_sf_bytes_per_token = host_use_fp8_combine ? (hidden / kCombineGranK) : 0;
@@ -223,9 +224,9 @@ static void fp8_fp4_mega_moe(
     const auto num_tokens = static_cast<int>(y.size(0));
     const auto [rm, rn, rk] = recipe;
     DG_HOST_ASSERT(rm == 1 and rn == 1 and rk == 32);
-    DG_HOST_ASSERT(activation == "swiglu" or activation == "situ");
+    DG_HOST_ASSERT(activation == "swiglu" or activation == "situ" or activation == "powlu_3p5");
     DG_HOST_ASSERT(activation != "situ" or not activation_clamp_opt.has_value());
-    const bool use_situ = activation == "situ";
+    const int activation_kind = activation == "powlu_3p5" ? 2 : (activation == "situ" ? 1 : 0);
 
     // Activation checks
     const auto activation_clamp =
@@ -307,7 +308,7 @@ static void fp8_fp4_mega_moe(
                                num_experts_per_rank,
                                num_tokens, num_topk,
                                hidden, intermediate_hidden,
-                               activation_clamp, use_situ, fast_math,
+                               activation_clamp, activation_kind, fast_math,
                                use_fp4_acts, use_mxf4_kind, use_fp8_combine);
     } else {
         DG_HOST_UNREACHABLE("Unsupported architecture");

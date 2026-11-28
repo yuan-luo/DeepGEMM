@@ -34,7 +34,7 @@ template <
     uint32_t kNumEpilogueThreads,
     uint32_t kNumSMs, uint32_t kNumRanks,
     float kActivationClamp,
-    bool kUseSitu,
+    int kActivationKind,  // 0: SwiGLU, 1: SiTU, 2: Max-VL PowLU (m=3.5)
     bool kFastMath,
     // ====== Stream A0.1 — DG_USE_FP4_ACTS ======
     // When true, the L1 epilogue quantizes its SwiGLU outputs to E2M1 (FP4) +
@@ -742,11 +742,12 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
 
             // Store weights and token data
             if (cute::elect_one_sync()) {
-                // Load weights
-                const auto weight = *sym_buffer.map(
-                    input_topk_weights_buffer.get_base_ptr<float>() + src_token_topk_idx,
-                    current_rank_in_expert_idx);
-                *l1_topk_weights_buffer.get_data_buffer(get_ring_token_idx(pool_token_idx)).template get_base_ptr<float>() = weight;
+                if constexpr (kActivationKind != 2) {
+                    const auto weight = *sym_buffer.map(
+                        input_topk_weights_buffer.get_base_ptr<float>() + src_token_topk_idx,
+                        current_rank_in_expert_idx);
+                    *l1_topk_weights_buffer.get_data_buffer(get_ring_token_idx(pool_token_idx)).template get_base_ptr<float>() = weight;
+                }
 
                 if constexpr (kUseFullPoolFP8FP4Path) {
                     // Wait for TMA token load to complete
@@ -1302,7 +1303,7 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
 
                         // Load weights from global into register cache per 32 tokens
                         DG_STATIC_ASSERT(32 % ATOM_M == 0, "Invalid block size");
-                        if ((j * ATOM_M) % 32 == 0 and (WG_BLOCK_M % 32 == 0 or j * ATOM_M + lane_idx < WG_BLOCK_M)) {
+                        if (kActivationKind != 2 and (j * ATOM_M) % 32 == 0 and (WG_BLOCK_M % 32 == 0 or j * ATOM_M + lane_idx < WG_BLOCK_M)) {
                             stored_cached_weight = *l1_topk_weights_buffer
                                 .get_data_buffer(ring_m_idx + epilogue_wg_idx * WG_BLOCK_M + j * ATOM_M + lane_idx)
                                 .template get_base_ptr<float>();
@@ -1343,8 +1344,24 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
                             auto bf16_gate = __float22bfloat162_rn(make_float2(fp32_values[k * 4], fp32_values[k * 4 + 1]));
                             auto bf16_up = __float22bfloat162_rn(make_float2(fp32_values[k * 4 + 2], fp32_values[k * 4 + 3]));
 
+                            if constexpr (kActivationKind == 2) {
+                                const auto gate = __bfloat1622float2(bf16_gate);
+                                const auto up = __bfloat1622float2(bf16_up);
+                                const auto activate = [](float x, float u) {
+                                    const float numerator = x > 0.f
+                                        ? expf(__fdiv_rn(3.5f, __fsqrt_rn(x) + 1.f) * logf(x)) : x;
+                                    const float g = __fdiv_rn(numerator, 1.f + expf(-x));
+                                    return fminf(g, kActivationClamp) *
+                                           fmaxf(-kActivationClamp, fminf(u, kActivationClamp));
+                                };
+                                // Match the BF16 activation boundary before per-32 MXFP8 quantization.
+                                activation_values[i][k] = __bfloat1622float2(__float22bfloat162_rn(
+                                    make_float2(activate(gate.x, up.x), activate(gate.y, up.y))));
+                                continue;
+                            }
+
                             // Clamp (SwiGLU-with-limit only; SiTU soft-clips below)
-                            if constexpr (!kUseSitu && kActivationClamp != cute::numeric_limits<float>::infinity()) {
+                            if constexpr (kActivationKind == 0 && kActivationClamp != cute::numeric_limits<float>::infinity()) {
                                 bf16_gate = __hmin2(bf16_gate, {kActivationClamp, kActivationClamp});
                                 bf16_up = __hmax2(bf16_up, {-kActivationClamp, -kActivationClamp});
                                 bf16_up = __hmin2(bf16_up, {kActivationClamp, kActivationClamp});
@@ -1363,7 +1380,7 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
                                 sig = {1.0f / denom.x, 1.0f / denom.y};
                             }
                             auto up = __bfloat1622float2(bf16_up);
-                            if constexpr (kUseSitu) {
+                            if constexpr (kActivationKind == 1) {
                                 // Tanh-bounded gate and soft-clipped up branch.
                                 gate = {kSituBeta * tanhf(gate.x / kSituBeta) * sig.x,
                                         kSituBeta * tanhf(gate.y / kSituBeta) * sig.y};
@@ -1417,6 +1434,15 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
                         float2 sf, sf_inv;
                         if constexpr (kUseFp4Acts) {
                             math::get_e2m1_sf_and_sf_inv(amax_values[i], sf, sf_inv);
+                        } else if constexpr (kActivationKind == 2) {
+                            // A zero/tiny group needs a finite inverse scale too.
+                            const auto scale_exp = [](float maximum) {
+                                return math::fast_log2_ceil(fmaxf(__fdiv_rn(maximum, 448.f), 1e-30f));
+                            };
+                            const int ex = scale_exp(amax_values[i].x);
+                            const int ey = scale_exp(amax_values[i].y);
+                            sf = {math::fast_pow2(ex), math::fast_pow2(ey)};
+                            sf_inv = {math::fast_pow2(-ex), math::fast_pow2(-ey)};
                         } else {
                             math::get_e4m3_sf_and_sf_inv(amax_values[i], sf, sf_inv);
                         }
@@ -1935,8 +1961,17 @@ sm100_fp8_fp4_mega_moe_impl(void* y,
                             const auto uint4_values = combine_load_buffer[load_stage_idx][j * 32 + lane_idx];
                             const auto bf16_values = reinterpret_cast<const nv_bfloat162*>(&uint4_values);
                             #pragma unroll
-                            for (uint32_t l = 0; l < kNumElemsPerUint4; ++ l)
-                                ptx::accumulate(reduced[j * kNumElemsPerUint4 + l], bf16_values[l]);
+                            for (uint32_t l = 0; l < kNumElemsPerUint4; ++ l) {
+                                auto& sum = reduced[j * kNumElemsPerUint4 + l];
+                                if constexpr (kActivationKind == 2) {
+                                    // Route probabilities belong to the originating token, after W2.
+                                    const float w = input_topk_weights_buffer.get_base_ptr<float>()[
+                                        token_idx * kNumTopk + active_slot];
+                                    sum = __fadd2_rn(sum, __fmul2_rn(__bfloat1622float2(bf16_values[l]), {w, w}));
+                                } else {
+                                    ptx::accumulate(sum, bf16_values[l]);
+                                }
+                            }
                         }
                     }
                     combine_phase ^= load_stage_idx;
