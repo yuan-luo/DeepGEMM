@@ -1,0 +1,28 @@
+CHANGELOG.md
+  h_74bbcaa631f805 43-47,115
+README.md
+  h_74bbcaa631f805 539-543
+csrc/jit_kernels/impls/ppu_bf16_mega_gate.hpp
+  h_74bbcaa631f805 109,113,116
+deep_gemm/include/deep_gemm/impls/ppu_bf16_mega_gate.cuh
+  h_74bbcaa631f805 139,227-228,254-255,415-418
+docs/api/mega_gate.md
+  h_74bbcaa631f805 78-82,100-103
+tests/checkin/checkin_810e.list
+  h_74bbcaa631f805 103-104
+tests/checkin/checkin_890p.list
+  h_74bbcaa631f805 118-119
+tests/test_mega_gate.py
+  h_74bbcaa631f805 159-165,431-433,479,498-534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b9b558604e4bcb525c8427b925cb31493fdf007d",
+  "prompts": {},
+  "humans": {
+    "h_74bbcaa631f805": {
+      "author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}
