@@ -1,0 +1,16 @@
+deep_gemm/mega/__init__.py
+  h_5f26e3d5eec073 310,312,324-335
+tests/test_powlu_mega_moe.py
+  h_5f26e3d5eec073 102-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84be6853b689ccaf087cbc792f877ef3ea87021b",
+  "prompts": {},
+  "humans": {
+    "h_5f26e3d5eec073": {
+      "author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
