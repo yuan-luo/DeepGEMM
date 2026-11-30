@@ -1,0 +1,19 @@
+deep_gemm/include/deep_gemm/impls/fused_gemm_util.cuh
+  s_b5ff967c7393ad::t_91a68a0412cc57 447-448
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1516681ae7c1119a5f647423a886a4ed1dad7ee5",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

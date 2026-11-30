@@ -1,0 +1,14 @@
+tests/test_mega_gate.py
+  h_74bbcaa631f805 132-134,158,161-162,531-544
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6b852b16a6b4caa39d2afe385d2b75ba2610de6c",
+  "prompts": {},
+  "humans": {
+    "h_74bbcaa631f805": {
+      "author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

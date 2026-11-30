@@ -1,0 +1,25 @@
+tests/README.MD
+  s_b5ff967c7393ad::t_325d5a9eeff046 253-255,261-264,276-282
+tests/bench_moe_align.py
+  s_b5ff967c7393ad::t_61d1068f58400d 1
+tests/perf/moe_align.list
+  s_b5ff967c7393ad::t_a6800613c84f35 1
+tests/run_deep_gemm_perf.py
+  s_b5ff967c7393ad::t_197b9b5989c7b7 18-22,25,32,45,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6559baadefbec27c72666d2bc50d5a9e958f5558",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

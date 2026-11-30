@@ -1,0 +1,16 @@
+csrc/jit_kernels/impls/ppu_bf16_mega_gate.hpp
+  h_74bbcaa631f805 112,115
+deep_gemm/include/deep_gemm/impls/ppu_bf16_mega_gate.cuh
+  h_74bbcaa631f805 418
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d1a17662a37eb5f613fb7da61095f9f5f1c36a15",
+  "prompts": {},
+  "humans": {
+    "h_74bbcaa631f805": {
+      "author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

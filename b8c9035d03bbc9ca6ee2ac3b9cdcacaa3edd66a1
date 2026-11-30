@@ -1,0 +1,28 @@
+tests/checkin/test_moe_align_checkin.py
+  s_b5ff967c7393ad::t_fa05fd4b5519af 1,12-14,16-24,27-30,32-40,42-43,45-46,49
+  s_b5ff967c7393ad::t_6483802f4bd00f 31
+tests/checkin/checkin_890p.list
+  s_b5ff967c7393ad::t_39c7278b1b43ef 334-336
+tests/checkin/run_checkin.py
+  s_b5ff967c7393ad::t_f7d4bb4dceb0fc 302
+tests/run_deep_gemm.py
+  s_b5ff967c7393ad::t_1db84f389e4651 63-67
+tests/test_moe_align_invalid_routes.py
+  s_b5ff967c7393ad::t_bfe973eb7f9fea 78,80-83,99-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b8c9035d03bbc9ca6ee2ac3b9cdcacaa3edd66a1",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+csrc/jit_kernels/impls/moe_align.hpp
+  s_b5ff967c7393ad::t_8249cc026e996f 3,31,101,226,374,384,413-414,418,444,446
+deep_gemm/include/deep_gemm/impls/fused_gemm_util.cuh
+  s_b5ff967c7393ad::t_950051fcf9f1b9 3,385-386,403-405,407,409-419,423,425-437,441,443-455,458,460-478,480,482-490,492-494,500-501,560-563,568-570,575-583,661-664,674,679-682,684,686-689
+tests/README.MD
+  s_b5ff967c7393ad::t_9df0a809ab21bb 249-275
+tests/bench_moe_align.py
+  s_b5ff967c7393ad::t_db59f1fc5bb86c 1-80
+tests/checkin/run_checkin.py
+  s_b5ff967c7393ad::t_baf864a75c3e0e 301-302,304,308-313
+tests/checkin/test_moe_align_checkin.py
+  s_b5ff967c7393ad::t_e7d33ca6ed116e 1-40
+tests/perf/moe_align.list
+  s_b5ff967c7393ad::t_93f5ff727d8fd5 1-28
+tests/run_deep_gemm.py
+  s_b5ff967c7393ad::t_ddc5cc67404ca6 62-66,89
+tests/run_deep_gemm_perf.py
+  s_b5ff967c7393ad::t_55759e3b9f583b 2-3,22,29,42,49-51,61-63,72-95
+tests/test_fp4_core.py
+  s_b5ff967c7393ad::t_6f8020b3f4d543 391,397,413,463-465
+tests/test_moe_align_invalid_routes.py
+  s_b5ff967c7393ad::t_462b633f9b158a 2-3,9,24-26,29,34,40-78,80-90,93,95,102-103,105-106,110-116,127-130
+tests/test_w4a8.py
+  s_b5ff967c7393ad::t_95a710fac261bf 231,239,439,445,504,510-512,520-521,527,549-550,579,582,692,707,722,730,855,857,863
+tests/utils.py
+  s_b5ff967c7393ad::t_f0f9f96400044d 524,526-528,617,626,1188,1192,1831,1860-1863
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "423af92f8a5eb664ebfad3746cc96eef4b7a939b",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}

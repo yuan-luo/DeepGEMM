@@ -1,0 +1,23 @@
+tests/test_w4a8_nvfp4.py
+  s_b5ff967c7393ad::t_966be14aae0975 244,252,301-305
+tests/test_moe_align_invalid_routes.py
+  s_b5ff967c7393ad::t_bf3a26689930b1 53,72-73,84-85
+deep_gemm/include/deep_gemm/impls/fused_gemm_util.cuh
+  s_b5ff967c7393ad::t_d18b18a6dc381d 612,631-640
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "28ce8fdecc69da74fb6fd10cd8349734f969c657",
+  "prompts": {},
+  "sessions": {
+    "s_b5ff967c7393ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0666e-0504-7843-aee8-aa9bd4d33855",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "铭阅 <wangyingjie.wyj@antgroup.com>"
+    }
+  }
+}
