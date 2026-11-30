@@ -1,0 +1,14 @@
+tests/test_powlu_mega_moe.py
+  h_5f26e3d5eec073 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af571c183b0b7ddf9d5fc3a8d40b60205be3aff3",
+  "prompts": {},
+  "humans": {
+    "h_5f26e3d5eec073": {
+      "author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
