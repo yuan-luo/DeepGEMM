@@ -1,0 +1,25 @@
+csrc/apis/mega_moe.hpp
+  s_7a64d91f26e78a::t_4ce5e581a9e0f3 50-51,53-58,60-66,80-81,96,260-264
+deep_gemm/mega/__init__.py
+  s_7a64d91f26e78a::t_de1253faf96cb3 19-21,57-60,208-211
+tests/check_maxvl_checkpoint_mega_moe.py
+  s_7a64d91f26e78a::t_73a599f878cab6 1-132
+tests/test_maxvl_powlu_mega_moe.py
+  s_7a64d91f26e78a::t_79de64306eb94e 1-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "285f3d4eadc5cc4c3263e979be3386aabae59336",
+  "prompts": {},
+  "sessions": {
+    "s_7a64d91f26e78a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e77d-3fa8-78d3-93fd-b7882982024b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
