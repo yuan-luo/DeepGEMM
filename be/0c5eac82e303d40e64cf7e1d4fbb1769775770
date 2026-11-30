@@ -1,0 +1,29 @@
+deep_gemm/mega/__init__.py
+  s_7a64d91f26e78a::t_de1253faf96cb3 19-21,73-76,231-234
+tests/test_maxvl_powlu_mega_moe.py
+  s_7a64d91f26e78a::t_79de64306eb94e 1-144
+csrc/apis/mega_moe_inference.hpp
+  s_7a64d91f26e78a::t_4ce5e581a9e0f3 75-76,78-83,85-91,105-106,121,138,297-302
+tests/check_maxvl_checkpoint_mega_moe.py
+  s_7a64d91f26e78a::t_73a599f878cab6 1-132
+csrc/jit_kernels/heuristics/mega_moe.hpp
+  s_7a64d91f26e78a::t_c4b156ea9e1b5e 192-193,203
+deep_gemm/include/deep_gemm/common/types.cuh
+  s_7a64d91f26e78a::t_ccb158a7385a1d 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be0c5eac82e303d40e64cf7e1d4fbb1769775770",
+  "prompts": {},
+  "sessions": {
+    "s_7a64d91f26e78a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e77d-3fa8-78d3-93fd-b7882982024b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "luoyuan.luo <luoyuan.luo@antgroup.com>"
+    }
+  }
+}
